@@ -1,20 +1,4 @@
-"""
-Customer Support Ticket Analyzer
-------------------------------------
-Uses Google's Gemini API to analyze an incoming customer support ticket
-and produce a structured response: category, sentiment, urgency, and a
-draft reply.
-
-This script is a local test harness for the same logic deployed in
-lambda_function.py. It calls the Gemini API directly and prints the
-result — no external database is required to run or test the analysis.
-
-The Gemini API key is read from the GEMINI_API_KEY environment variable
-and is never hardcoded in source.
-"""
-
 import os
-
 from google import genai
 from google.genai import types
 
