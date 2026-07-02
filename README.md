@@ -1,90 +1,349 @@
-# Customer Support Ticket Analysis
+<div align="center">
 
-An AI-powered customer support triage tool. It takes an incoming customer
-message and uses Google's Gemini API to classify it and draft a response —
-returning a category, sentiment, urgency level, and a professional reply
-draft in a single call.
+# 🎫 Customer Support Ticket Analysis System
 
-## How It Works
+### AI-Powered Customer Support Triage and Intelligent Response Generation using Google Gemini
 
-1. A customer support message is submitted (locally via `app.py`, or in
-   production via the AWS Lambda handler in `lambda_function.py`).
-2. The message is sent to Gemini with a system instruction that enforces
-   a strict output format.
-3. The model returns a structured analysis:
-   - **Category** — Billing / Technical / Shipping / General
-   - **Sentiment** — Positive / Neutral / Negative
-   - **Urgency** — Low / Medium / High
-   - **Reply draft** — a professional response ready for an agent to review
+<p align="center">
 
-If the primary model is unavailable, the analysis automatically retries
-with a backup model.
+An intelligent customer support automation system that leverages <strong>Google Gemini</strong> to analyze incoming customer requests, classify support tickets, evaluate sentiment and urgency, and generate professional response drafts for customer service teams.
 
-## Tech Stack
+</p>
 
-- Python
-- Google Gemini API (`google-genai`)
-- AWS Lambda (production deployment target)
+<p align="center">
 
-## Project Structure
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white">
 
+<img src="https://img.shields.io/badge/Google-Gemini%20API-4285F4?style=for-the-badge&logo=google">
+
+<img src="https://img.shields.io/badge/AWS-Lambda-FF9900?style=for-the-badge&logo=amazonaws">
+
+<img src="https://img.shields.io/badge/Serverless-Architecture-success?style=for-the-badge">
+
+<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge">
+
+</p>
+
+</div>
+
+---
+
+# 📖 Overview
+
+Modern customer support teams receive thousands of support requests every day, making manual ticket classification and prioritization both time-consuming and inconsistent. Delayed responses and incorrect prioritization can negatively impact customer satisfaction and operational efficiency.
+
+This project presents an **AI-powered Customer Support Ticket Analysis System** that automates the initial support workflow using **Google Gemini**. The application intelligently analyzes customer messages, categorizes support requests, determines sentiment and urgency, and generates professional response drafts—all within a single inference pipeline.
+
+Designed with a **serverless architecture**, the solution can be executed locally for development or deployed as an **AWS Lambda** function for scalable production use.
+
+---
+
+# 🎯 Objectives
+
+- Automate customer support ticket classification.
+- Identify customer sentiment and emotional tone.
+- Determine ticket urgency for intelligent prioritization.
+- Generate professional AI-assisted reply drafts.
+- Demonstrate production-ready Generative AI integration.
+
+---
+
+# ✨ Key Features
+
+## 🎯 Intelligent Ticket Classification
+
+Automatically categorizes customer requests into predefined support domains, enabling faster ticket routing.
+
+Supported categories include:
+
+- Billing Issues
+- Technical Support
+- Shipping & Delivery
+- General Inquiry
+
+---
+
+## 😊 Sentiment Analysis
+
+Evaluates customer emotion to assist support teams in understanding customer expectations.
+
+Supported sentiments:
+
+- Positive
+- Neutral
+- Negative
+
+---
+
+## 🚨 Urgency Detection
+
+Predicts the urgency level of incoming requests, helping customer support teams prioritize high-impact issues.
+
+Priority Levels:
+
+- Low
+- Medium
+- High
+
+---
+
+## 🤖 AI Response Generation
+
+Utilizes **Google Gemini** to generate professional, context-aware response drafts that customer support agents can review before sending.
+
+Generated responses are:
+
+- Professional
+- Context-aware
+- Customer-friendly
+- Ready for human review
+
+---
+
+## 🔄 Automatic Model Failover
+
+To improve system reliability, the application automatically retries analysis using a backup Gemini model if the primary model is unavailable.
+
+---
+
+## ☁️ Serverless Deployment
+
+The solution supports both:
+
+- Local Python execution
+- AWS Lambda deployment for scalable cloud-based inference
+
+---
+
+# 🏗 System Workflow
+
+```text
+Customer Support Message
+            │
+            ▼
+     Google Gemini API
+            │
+            ▼
+──────────────────────────────────
+│ Ticket Classification          │
+│ Sentiment Detection            │
+│ Urgency Assessment             │
+│ AI Reply Generation            │
+──────────────────────────────────
+            │
+            ▼
+ Structured JSON Response
+            │
+            ▼
+ Customer Support Agent
 ```
+
+---
+
+# ⚙ Technology Stack
+
+| Category | Technologies |
+|------------|-------------|
+| Programming Language | Python |
+| Generative AI | Google Gemini API |
+| AI SDK | google-genai |
+| Cloud Platform | AWS Lambda |
+| Environment Management | python-dotenv |
+| Version Control | Git & GitHub |
+
+---
+
+# 📂 Repository Structure
+
+```text
 customer-support-analysis/
-├── app.py               Local test script — analyze a sample ticket
-├── lambda_function.py   AWS Lambda handler for production use
-├── requirements.txt     Python dependencies
-├── .env.example          Example environment configuration
+│
+├── app.py                  # Local testing application
+├── lambda_function.py      # AWS Lambda entry point
+├── requirements.txt
+├── .env.example
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-## Setup
+---
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/<your-username>/customer-support-analysis.git
-   cd customer-support-analysis
-   ```
+# 🚀 Installation
 
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+Clone the repository
 
-3. Configure your Gemini API key. Copy `.env.example` to `.env` and set
-   your own key, or export it directly:
-   ```
-   export GEMINI_API_KEY="your-gemini-api-key"
-   ```
-
-4. Run the local test script:
-   ```
-   python app.py
-   ```
-
-## Deploying to AWS Lambda
-
-Package `lambda_function.py` with its dependencies and deploy it as a
-Lambda function. Set `GEMINI_API_KEY` as a Lambda environment variable
-(Lambda console → Configuration → Environment variables) rather than
-hardcoding it in source.
-
-The handler expects an event with a `customer_message` field:
-
-```json
-{ "customer_message": "My order hasn't arrived yet." }
+```bash
+git clone https://github.com/YOUR_USERNAME/customer-support-analysis.git
 ```
 
-and returns a JSON body containing the ticket ID and the AI analysis.
+Navigate into the project
 
-## Notes
+```bash
+cd customer-support-analysis
+```
 
-- The Gemini API key is never hardcoded in source. It is read from the
-  `GEMINI_API_KEY` environment variable at runtime.
-- This version processes and returns each ticket's analysis directly in
-  the response — no external database is required to run it.
+Create a virtual environment
 
-## License
+```bash
+python -m venv venv
+```
 
-This project is licensed under the MIT License. See `LICENSE` for details.
+Activate the environment
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+Install project dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 🔐 Environment Configuration
+
+Create a local environment file
+
+```bash
+cp .env.example .env
+```
+
+Configure your Gemini API key
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+API credentials are securely loaded using environment variables and are intentionally excluded from version control.
+
+---
+
+# ▶ Running the Application
+
+Execute the local application
+
+```bash
+python app.py
+```
+
+---
+
+# ☁️ AWS Lambda Deployment
+
+Package the application along with its dependencies and deploy it as an AWS Lambda function.
+
+Configure the following environment variable within the Lambda console:
+
+```text
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+Expected request payload
+
+```json
+{
+  "customer_message": "My payment failed even though my card was charged."
+}
+```
+
+Example response
+
+```json
+{
+  "ticket_id": "TKT-1024",
+  "category": "Billing",
+  "sentiment": "Negative",
+  "urgency": "High",
+  "reply_draft": "We sincerely apologize for the inconvenience. Our billing team is currently reviewing your payment issue..."
+}
+```
+
+---
+
+# 📊 AI Capabilities
+
+| AI Component | Purpose |
+|--------------|---------|
+| Google Gemini | Ticket Classification |
+| Google Gemini | Sentiment Analysis |
+| Google Gemini | Urgency Detection |
+| Google Gemini | Response Generation |
+
+---
+
+# 💼 Engineering Skills Demonstrated
+
+This project showcases practical software engineering and Generative AI development through:
+
+- Prompt Engineering
+- Large Language Model Integration
+- AI-Powered Text Classification
+- Sentiment Analysis
+- Intelligent Response Generation
+- Serverless Computing
+- AWS Lambda Deployment
+- REST-Oriented Event Processing
+- Secure API Key Management
+- Modular Python Development
+- Production-Oriented AI Workflow Design
+
+---
+
+# 📈 Future Enhancements
+
+- Multi-language ticket analysis
+- CRM integration (Salesforce, Zendesk, Freshdesk)
+- Human-in-the-loop approval workflow
+- Email automation
+- Ticket summarization
+- Priority score prediction
+- Dashboard analytics
+- Amazon API Gateway integration
+- Docker deployment
+- CI/CD pipeline
+
+---
+
+# ⚠ Disclaimer
+
+This project is intended for educational, research, and demonstration purposes.
+
+Generated responses should be reviewed by customer support professionals before being sent to end users.
+
+---
+
+# 👨‍💻 Author
+
+## Md Arshad
+
+**Artificial Intelligence & Machine Learning Enthusiast**
+
+### Areas of Interest
+
+- Artificial Intelligence
+- Generative AI
+- Large Language Models
+- Prompt Engineering
+- Machine Learning
+- Cloud Computing
+- Python Development
+- AI Automation
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project useful, consider giving it a Star.
+
+</div>
